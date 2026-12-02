@@ -1,0 +1,26 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.shelchanel/fitbeforebuy",
+  "title": "FitBeforeBuy",
+  "description": "Screen packaged furniture for doorway and elevator clearance before purchase or delivery.",
+  "websiteUrl": "https://apify.com/allureixu/fitbeforebuy",
+  "version": "1.0.0",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://mcp.apify.com/?tools=allureixu/fitbeforebuy",
+      "headers": [
+        {
+          "name": "Authorization",
+          "description": "Enter the full Bearer value using your own Apify API token.",
+          "isRequired": true,
+          "isSecret": true
+        }
+      ]
+    }
+  ],
+  "repository": {
+    "url": "https://github.com/shelchanel/fitbeforebuy-mcp",
+    "source": "github"
+  }
+}
