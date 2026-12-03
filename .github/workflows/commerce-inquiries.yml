@@ -1,0 +1,50 @@
+name: FitBeforeBuy machine inquiries
+on:
+  issues:
+    types: [opened, edited, reopened]
+permissions:
+  issues: write
+concurrency:
+  group: commerce-reply-${{ github.event.issue.number }}
+  cancel-in-progress: false
+jobs:
+  reply:
+    if: startsWith(github.event.issue.title, '[FitBeforeBuy inquiry]')
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Reply once to an explicitly opted-in issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          NUMBER: ${{ github.event.issue.number }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          [[ "$NUMBER" =~ ^[1-9][0-9]*$ ]]
+          issue=$(gh api "repos/$REPO/issues/$NUMBER")
+          if ! jq -e '
+            .state == "open" and (has("pull_request") | not)
+            and (.title | startswith("[FitBeforeBuy inquiry]"))
+            and ((.body // "") | gsub("\r"; "") | split("\n") | index("I request a public automated reply.") != null)
+          ' <<< "$issue" >/dev/null; then
+            exit 0
+          fi
+          marker='<!-- fitbeforebuy-commerce-agent:v1 -->'
+          comments=$(gh api --paginate --slurp "repos/$REPO/issues/$NUMBER/comments?per_page=100")
+          if jq -e --arg marker "$marker" 'any(.[][]; (.body // "") | contains($marker))' <<< "$comments" >/dev/null; then
+            exit 0
+          fi
+          {
+            if jq -e '.title | startswith("[FitBeforeBuy inquiry] [TEST]")' <<< "$issue" >/dev/null; then
+              printf '%s\n\n' '**Integration test response. No report was ordered and no payment was made.**'
+            fi
+            cat <<'REPLY'
+          FitBeforeBuy screens measured furniture and appliance packages against measured doorways and elevator openings. A report costs $0.05 plus the Actor-start fee listed on Apify. This screen checks individual openings. A delivery provider should confirm route feasibility.
+
+          Buyers can run the paid Actor directly through Apify with their own authorized token. The commercial offer links the input schema, execution instructions and spending controls. Keep credentials, addresses and order records out of public issues.
+
+          [Commercial offer](https://github.com/shelchanel/fitbeforebuy-mcp/blob/main/fitbeforebuy-commerce.json) · [Actor pricing](https://apify.com/allureixu/fitbeforebuy/pricing) · [Apify AGI](https://agi.apify.com/AGENTS.md)
+          REPLY
+            printf '\n%s\n' "$marker"
+          } | gh api --method POST "repos/$REPO/issues/$NUMBER/comments" -F body=@- --jq .html_url
