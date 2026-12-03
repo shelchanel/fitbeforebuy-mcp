@@ -1,7 +1,7 @@
 {
-  "manifest_version": "1.0.0",
+  "manifest_version": "1.1.0",
   "name": "FitBeforeBuy",
-  "description": "Dimensional screening of measured furniture packages against measured access openings before buying or dispatch. Results do not guarantee delivery, route clearance, or maneuverability.",
+  "description": "Preliminary axis-aligned screening of measured furniture or appliance packages against individual measured doorways or elevator openings before checkout or dispatch.",
   "use_cases": [
     "furniture shopping",
     "bulky delivery planning",
@@ -11,19 +11,59 @@
   "pricing": {
     "currency": "USD",
     "report_price": 0.05,
-    "other_charges": "See the public Apify listing for the Actor-start event and applicable charges."
+    "actor_start_event_price": 0.00005,
+    "actor_start_event_basis": "One per billed GB of Actor memory, minimum one",
+    "live_pricing": "https://apify.com/allureixu/fitbeforebuy/pricing"
   },
   "execution": {
     "actor": "allureixu/fitbeforebuy",
-    "mcp_registry_id": "io.github.shelchanel/fitbeforebuy",
-    "mcp_url": "https://mcp.apify.com/?tools=allureixu/fitbeforebuy",
+    "method": "POST",
+    "url": "https://api.apify.com/v2/acts/allureixu~fitbeforebuy/run-sync-get-dataset-items",
+    "content_type": "application/json",
+    "authorization": "Bearer token owned and funded by the buyer. Obtain budget approval before funding or making a paid request.",
+    "per_run_event_charge_ceiling_parameter": "maxTotalChargeUsd",
     "openapi": "https://api.apify.com/v2/actors/zyelzrEgnfIKuGzNh/builds/x2i9jbbGWNcmKU2ru/openapi.json",
-    "authorization": "Use buyer-owned Apify authorization and an explicit buyer-approved spend limit. Never include credentials in public inquiries."
+    "input_example": {
+      "unit": "in",
+      "packageDimensions": {
+        "length": 80,
+        "width": 34,
+        "height": 28
+      },
+      "openings": [
+        {
+          "name": "Front door",
+          "width": 32,
+          "height": 80
+        }
+      ]
+    },
+    "result": "JSON array of compatibility reports. Missing data or errors require review. Reconcile ambiguous timeouts before retrying.",
+    "limitations": "Screening excludes turns, continuous rotation, stairs, approach space, handling, weight, and whole-route feasibility. It cannot guarantee delivery.",
+    "mcp_registry_id": "io.github.shelchanel/fitbeforebuy",
+    "mcp_url": "https://mcp.apify.com/?tools=allureixu/fitbeforebuy"
+  },
+  "payments": {
+    "processor": "Apify",
+    "funding_options": [
+      "Buyer-owned Apify account",
+      "Apify AGI prepaid token funded with x402",
+      "Apify AGI prepaid token funded with MPP",
+      "Apify AGI prepaid token funded with Skyfire"
+    ],
+    "instructions": "https://agi.apify.com/AGENTS.md",
+    "actor_settlement_verified": false
   },
   "inquiries": {
+    "protocol": "GitHub REST Issues and Issue Comments (JSON, asynchronous)",
     "channel": "https://github.com/shelchanel/fitbeforebuy-mcp/issues",
+    "create_issue": "https://api.github.com/repos/shelchanel/fitbeforebuy-mcp/issues",
+    "list_replies_template": "https://api.github.com/repos/shelchanel/fitbeforebuy-mcp/issues/{issue_number}/comments",
     "title_prefix": "[FitBeforeBuy inquiry]",
     "opt_in_line": "I request a public automated reply.",
-    "scope": "Use for an integration inquiry. Keep private data out of the issue."
+    "authentication": "Use your own authorized GitHub identity for issue creation.",
+    "public": true,
+    "reply_marker": "<!-- fitbeforebuy-commerce-agent:v1 -->",
+    "scope": "Integration inquiries only. Do not post credentials, personal data, addresses or order details."
   }
 }
