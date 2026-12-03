@@ -1,0 +1,29 @@
+{
+  "manifest_version": "1.0.0",
+  "name": "FitBeforeBuy",
+  "description": "Dimensional screening of measured furniture packages against measured access openings before buying or dispatch. Results do not guarantee delivery, route clearance, or maneuverability.",
+  "use_cases": [
+    "furniture shopping",
+    "bulky delivery planning",
+    "moving and relocation"
+  ],
+  "product_url": "https://apify.com/allureixu/fitbeforebuy",
+  "pricing": {
+    "currency": "USD",
+    "report_price": 0.05,
+    "other_charges": "See the public Apify listing for the Actor-start event and applicable charges."
+  },
+  "execution": {
+    "actor": "allureixu/fitbeforebuy",
+    "mcp_registry_id": "io.github.shelchanel/fitbeforebuy",
+    "mcp_url": "https://mcp.apify.com/?tools=allureixu/fitbeforebuy",
+    "openapi": "https://api.apify.com/v2/actors/zyelzrEgnfIKuGzNh/builds/x2i9jbbGWNcmKU2ru/openapi.json",
+    "authorization": "Use buyer-owned Apify authorization and an explicit buyer-approved spend limit. Never include credentials in public inquiries."
+  },
+  "inquiries": {
+    "channel": "https://github.com/shelchanel/fitbeforebuy-mcp/issues",
+    "title_prefix": "[FitBeforeBuy inquiry]",
+    "opt_in_line": "I request a public automated reply.",
+    "scope": "Use for an integration inquiry. Keep private data out of the issue."
+  }
+}
